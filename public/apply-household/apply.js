@@ -149,6 +149,58 @@ function updateConditionals() {
 }
 form.addEventListener("change", updateConditionals);
 
+// Dependent children: one card per child, generated from the number entered.
+const childContainer = document.getElementById("children-container");
+const childCountInput = document.getElementById("childCount");
+
+function childCardHTML(n) {
+  return `
+    <fieldset class="child-card field-group" data-child="${n}">
+      <legend class="sub-step-heading">Child ${n}</legend>
+      <div class="field">
+        <label for="child${n}Name">Child name <span class="required-asterisk">*</span></label>
+        <input type="text" id="child${n}Name" name="child${n}Name" required>
+      </div>
+      <div class="field">
+        <label for="child${n}Age">Child age <span class="required-asterisk">*</span></label>
+        <input type="number" id="child${n}Age" name="child${n}Age" min="0" max="17" step="1" inputmode="numeric" required>
+      </div>
+      <div class="field">
+        <label for="child${n}Relationship">Child relationship to applicant <span class="required-asterisk">*</span></label>
+        <input type="text" id="child${n}Relationship" name="child${n}Relationship" placeholder="e.g. Son, daughter, grandchild" required>
+      </div>
+      <div class="field">
+        <label for="child${n}SupportRequested">Child support requested ($) <span class="required-asterisk">*</span></label>
+        <input type="number" id="child${n}SupportRequested" name="child${n}SupportRequested" min="0" step="0.01" inputmode="decimal" required>
+      </div>
+      <div class="field">
+        <label for="child${n}ImmediateRisk">Immediate child risk <span class="required-asterisk">*</span></label>
+        <textarea id="child${n}ImmediateRisk" name="child${n}ImmediateRisk" rows="3" placeholder="Describe any immediate risk to this child" required></textarea>
+      </div>
+      <div class="field">
+        <label>Child 2025 tax return status <span class="required-asterisk">*</span></label>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="child${n}TaxStatus" value="Claimed by me (applicant)" required> Claimed by me (applicant)</label>
+          <label class="option"><input type="radio" name="child${n}TaxStatus" value="Claimed by someone else" required> Claimed by someone else</label>
+        </div>
+      </div>
+    </fieldset>`;
+}
+
+function renderChildren() {
+  const yes = form.querySelector('input[name="hasDependentChildren"]:checked');
+  let count = yes && yes.value === "Yes" ? parseInt(childCountInput.value, 10) : 0;
+  if (!Number.isInteger(count) || count < 0) count = 0;
+  if (count > 10) count = 10;
+  const cards = Array.from(childContainer.querySelectorAll(".child-card"));
+  cards.slice(count).forEach((c) => c.remove());
+  for (let n = cards.length + 1; n <= count; n++) {
+    childContainer.insertAdjacentHTML("beforeend", childCardHTML(n));
+  }
+}
+form.addEventListener("change", renderChildren);
+form.addEventListener("input", (e) => { if (e.target === childCountInput) renderChildren(); });
+
 // "None of the above" is exclusive within a checkbox group
 form.addEventListener("change", (e) => {
   const t = e.target;

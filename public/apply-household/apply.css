@@ -532,3 +532,16 @@
   color: var(--color-muted);
   margin: 22px 0 10px;
 }
+
+/* Dependent children cards */
+.child-card {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 16px 0 0;
+  min-width: 0;
+}
+.child-card legend {
+  padding: 0 8px;
+  font-weight: 600;
+}
