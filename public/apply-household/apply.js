@@ -170,19 +170,20 @@ function childCardHTML(n) {
         <input type="text" id="child${n}Relationship" name="child${n}Relationship" placeholder="e.g. Son, daughter, grandchild" required>
       </div>
       <div class="field">
-        <label for="child${n}SupportRequested">Child support requested ($) <span class="required-asterisk">*</span></label>
-        <input type="number" id="child${n}SupportRequested" name="child${n}SupportRequested" min="0" step="0.01" inputmode="decimal" required>
+        <label for="child${n}SupportRequested">Child support requested <span class="required-asterisk">*</span></label>
+        <input type="text" id="child${n}SupportRequested" name="child${n}SupportRequested" required>
       </div>
       <div class="field">
         <label for="child${n}ImmediateRisk">Immediate child risk <span class="required-asterisk">*</span></label>
         <textarea id="child${n}ImmediateRisk" name="child${n}ImmediateRisk" rows="3" placeholder="Describe any immediate risk to this child" required></textarea>
       </div>
       <div class="field">
-        <label>Child 2025 tax return status <span class="required-asterisk">*</span></label>
-        <div class="option-list">
-          <label class="option"><input type="radio" name="child${n}TaxStatus" value="Claimed by me (applicant)" required> Claimed by me (applicant)</label>
-          <label class="option"><input type="radio" name="child${n}TaxStatus" value="Claimed by someone else" required> Claimed by someone else</label>
-        </div>
+        <label for="child${n}TaxStatus">Child 2025 tax return status <span class="required-asterisk">*</span></label>
+        <select id="child${n}TaxStatus" name="child${n}TaxStatus" required>
+          <option value="">Select one</option>
+          <option value="Claimed by me (applicant)">Claimed by me (applicant)</option>
+          <option value="Claimed by someone else">Claimed by someone else</option>
+        </select>
       </div>
     </fieldset>`;
 }
