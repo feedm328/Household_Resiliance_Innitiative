@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Mail, ChevronRight, ArrowUp } from 'lucide-react'
+import { MapPin, Mail, ChevronRight, ArrowUp } from 'lucide-react'
 import LogoImg from '@/assets/hri-logo.jpeg'
 import CandidImg from '@/assets/candid.jpeg'
 import CharityNavigatorImg from '@/assets/charity navigator.jpeg'
@@ -76,6 +76,10 @@ const Footer: React.FC = () => {
               Get In Touch
             </h3>
             <ul className="space-y-4 text-sm text-hri-cream/70">
+              <li className="flex items-start gap-3">
+                <MapPin size={16} className="text-hri-gold capitalize mt-1 shrink-0" />
+                <span>1185 Hammond St, Ste 3<br />Bangor, ME 04401</span>
+              </li>
               <li className="flex items-start gap-3">
                 <Mail size={16} className="text-hri-gold mt-1 shrink-0" />
                 <div className="flex flex-col gap-1">

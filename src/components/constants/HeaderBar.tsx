@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Mail, Heart } from 'lucide-react'
+import { Phone, Mail, Heart } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const HeaderBar: React.FC = () => {
@@ -21,6 +21,10 @@ const HeaderBar: React.FC = () => {
     >
       {/* Contact info */}
       <div className="flex items-center gap-6">
+        <a href="tel:+13155232244" className="hidden lg:flex items-center gap-2 hover:text-hri-gold transition-colors">
+          <Phone size={12} className="text-hri-gold" />
+          <span>315-523-2244</span>
+        </a>
         <a href="mailto:info@householdresilience.org" className="hidden lg:flex items-center gap-2 hover:text-hri-gold transition-colors">
           <Mail size={12} className="text-hri-gold" />
           <span>householdresilienceinitiative@gmail.com</span>

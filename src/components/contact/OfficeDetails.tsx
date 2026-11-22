@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import { Mail, Clock } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -39,6 +39,22 @@ const OfficeDetails: React.FC = () => {
 
         <ul className="space-y-4 text-sm font-light">
           <li className="flex items-start gap-4">
+            <MapPin size={18} className="text-hri-gold shrink-0 mt-0.5" />
+            <div>
+              <strong className="block text-xs uppercase text-hri-cream/50 mb-0.5">Physical Address</strong>
+              <span>1185 Hammond St, Ste 3 <br /> Bangor, ME 04401</span>
+            </div>
+          </li>
+
+          <li className="flex items-start gap-4">
+            <Phone size={18} className="text-hri-gold shrink-0 mt-0.5" />
+            <div>
+              <strong className="block text-xs uppercase text-hri-cream/50 mb-0.5">Phone Number</strong>
+              <a href="tel:+13155232244" className="hover:text-hri-gold transition-colors">315-523-2244</a>
+            </div>
+          </li>
+
+          <li className="flex items-start gap-4">
             <Mail size={18} className="text-hri-gold shrink-0 mt-0.5" />
             <div>
               <strong className="block text-xs uppercase text-hri-cream/50 mb-0.5">Electronic Mail</strong>
@@ -66,7 +82,7 @@ const OfficeDetails: React.FC = () => {
 
         <div className="h-48 bg-hri-cream border border-hri-green/10 flex flex-col items-center justify-center text-center relative select-none">
           <Map size={36} className="text-hri-gold mb-2 animate-bounce" />
-          <span className="font-serif font-bold text-sm text-hri-green">(address)</span>
+          <span className="font-serif font-bold text-sm text-hri-green">1185 Hammond St, Ste 3 <br /> Bangor, ME 04401</span>
           <span className="text-[10px] text-hri-green/50 mt-1">40.7128° N, 74.0060° W</span>
 
           Aesthetic grid overlay
